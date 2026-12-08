@@ -49,6 +49,7 @@ public enum IdentifierMarshaller implements Marshaller<String, ByteBuffer> {
 	},
 	/** Marshals session identifier as an upper case hex-decoded string */
 	HEX_UPPER() {
+		@SuppressWarnings("Immutable")
 		private final Marshaller<String, ByteBuffer> marshaller = new HexMarshaller(HexFormat.of().withUpperCase());
 
 		@Override
@@ -63,6 +64,7 @@ public enum IdentifierMarshaller implements Marshaller<String, ByteBuffer> {
 	},
 	/** Marshals session identifier as a lower case hex-decoded string */
 	HEX_LOWER() {
+		@SuppressWarnings("Immutable")
 		private final Marshaller<String, ByteBuffer> marshaller = new HexMarshaller(HexFormat.of().withLowerCase());
 
 		@Override

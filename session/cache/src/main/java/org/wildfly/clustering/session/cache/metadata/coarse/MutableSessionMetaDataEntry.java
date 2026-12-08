@@ -32,6 +32,7 @@ public class MutableSessionMetaDataEntry extends AbstractSessionMetaDataEntry {
 		this.lastAccessEndTime = values.getLastAccessEndTime();
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public boolean isNew() {
 		return this.entry.isNew() && this.lastAccessStartTime.get() == this.lastAccessEndTime.get();

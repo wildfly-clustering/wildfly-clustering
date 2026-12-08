@@ -41,6 +41,7 @@ public class TypedEnumMarshaller<E extends Enum<E>> implements FieldMarshaller<E
 		return result;
 	}
 
+	@SuppressWarnings("EnumOrdinal")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, E value) throws IOException {
 		Class<E> enumClass = value.getDeclaringClass();

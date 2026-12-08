@@ -50,7 +50,7 @@ public class ImmutableHttpSession<S extends ImmutableSession> extends AbstractHt
 
 	@Override
 	public int getMaxInactiveInterval() {
-		return (int) this.metaDataReader.map(ImmutableSessionMetaData.MAX_IDLE).get().orElse(Duration.ZERO).getSeconds();
+		return (int) this.metaDataReader.map(ImmutableSessionMetaData.MAX_IDLE).get().orElse(Duration.ZERO).toSeconds();
 	}
 
 	@Override

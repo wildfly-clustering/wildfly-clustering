@@ -55,6 +55,7 @@ public enum AddressMarshaller implements ProtoStreamMarshaller<Address> {
 		return (id != null) ? Address.protoFactory(id.getMostSignificantBits(), id.getLeastSignificantBits(), version, site, rack, machine) : Address.LOCAL;
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, Address address) throws IOException {
 		if (address != Address.LOCAL) {

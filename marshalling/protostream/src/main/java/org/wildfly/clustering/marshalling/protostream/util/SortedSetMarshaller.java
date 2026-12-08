@@ -62,6 +62,7 @@ public class SortedSetMarshaller<E, T extends SortedSet<E>> extends AbstractColl
 		return set;
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, T set) throws IOException {
 		super.writeTo(writer, set);

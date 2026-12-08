@@ -56,6 +56,7 @@ public enum LocalTimeMarshaller implements FieldSetMarshaller.Simple<LocalTime> 
 		};
 	}
 
+	@SuppressWarnings("JavaLocalTimeGetNano")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, LocalTime time) throws IOException {
 		int secondOfDay = time.toSecondOfDay();

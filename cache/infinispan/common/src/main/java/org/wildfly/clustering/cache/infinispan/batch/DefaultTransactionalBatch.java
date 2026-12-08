@@ -140,6 +140,7 @@ public class DefaultTransactionalBatch extends AbstractContextualBatch implement
 		return this.status;
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public TransactionalSuspendedBatch suspend() {
 		LOGGER.log(System.Logger.Level.TRACE, "Suspending batch {0}", this);

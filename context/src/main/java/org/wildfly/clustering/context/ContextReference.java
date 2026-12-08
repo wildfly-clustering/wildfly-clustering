@@ -78,6 +78,7 @@ public interface ContextReference<C> extends java.util.function.Supplier<C>, jav
 	 */
 	default java.util.function.Supplier<Context<C>> provide(C target) {
 		return (target != null) ? new Supplier<>() {
+			@SuppressWarnings("ReferenceEquality")
 			@Override
 			public Context<C> get() {
 				C existing = ContextReference.this.get();

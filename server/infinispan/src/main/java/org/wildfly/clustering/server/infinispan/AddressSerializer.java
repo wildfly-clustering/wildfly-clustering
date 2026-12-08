@@ -32,6 +32,7 @@ public enum AddressSerializer implements Serializer<Address> {
 
 	@Override
 	public void write(DataOutput output, Address address) throws IOException {
+		@SuppressWarnings("ReferenceEquality")
 		boolean local = address == Address.LOCAL;
 		output.writeBoolean(local);
 		if (!local) {
@@ -117,6 +118,7 @@ public enum AddressSerializer implements Serializer<Address> {
 			return Address.class;
 		}
 
+		@SuppressWarnings("StringSplitter")
 		@Override
 		public Address parse(String value) {
 			if (value.isEmpty()) return Address.LOCAL;
@@ -129,6 +131,7 @@ public enum AddressSerializer implements Serializer<Address> {
 			return Address.protoFactory(uuid.getMostSignificantBits(), uuid.getLeastSignificantBits(), version, site, rack, machine);
 		}
 
+		@SuppressWarnings("ReferenceEquality")
 		@Override
 		public String format(Address address) {
 			List<String> parts = new ArrayList<>(4);

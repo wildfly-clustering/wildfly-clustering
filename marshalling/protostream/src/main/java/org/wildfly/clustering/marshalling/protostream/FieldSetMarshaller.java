@@ -18,7 +18,7 @@ import org.infinispan.protostream.descriptors.WireType;
  * @param <T> the writer type
  * @param <V> the reader type
  */
-public interface FieldSetMarshaller<T, V> extends FieldReadable<V>, Writable<T> {
+public interface FieldSetMarshaller<T, V> extends FieldReadable<V>, Writer<T> {
 
 	/**
 	 * Returns a builder for use with {@link #readFrom(ProtoStreamReader, int, WireType, Object)}.

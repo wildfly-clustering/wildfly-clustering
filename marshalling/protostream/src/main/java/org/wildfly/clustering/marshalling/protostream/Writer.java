@@ -12,7 +12,7 @@ import java.io.IOException;
  * @param <T> the written object type
  * @author Paul Ferraro
  */
-public interface Writable<T> {
+public interface Writer<T> {
 
 	/**
 	 * Writes the specified object to the specified writer.

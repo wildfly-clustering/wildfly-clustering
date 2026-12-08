@@ -58,6 +58,7 @@ public class AddressSetFunctionMarshaller<F extends AbstractCollectionOperationF
 		return this.factory.apply(operand.isEmpty() ? Set.of(Address.LOCAL) : operand);
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, F function) throws IOException {
 		Collection<Address> operand = function.getOperand();

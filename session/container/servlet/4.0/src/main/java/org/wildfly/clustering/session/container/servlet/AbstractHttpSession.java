@@ -17,6 +17,7 @@ import javax.servlet.http.HttpSessionContext;
  * Abstract {@link HttpSession} facade implementing basic methods.
  * @author Paul Ferraro
  */
+@SuppressWarnings("InlineMeSuggester")
 public abstract class AbstractHttpSession implements HttpSession {
 	private final Supplier<String> identifier;
 	private final ServletContext context;

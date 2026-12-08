@@ -119,6 +119,7 @@ public class ReadForUpdateRemoteCache<K, V> extends RemoteCacheDecorator<K, V> {
 				Instant timeout = Instant.now().plus(this.maxTxDuration);
 				AtomicInteger retries = new AtomicInteger(0);
 				return new SynchronizationFactory() {
+					@SuppressWarnings({ "ThreadPriorityCheck", "ReferenceEquality" })
 					@Override
 					public CompletableFuture<Synchronization> apply(Xid txId) {
 						if (txId == null) {
@@ -158,6 +159,7 @@ public class ReadForUpdateRemoteCache<K, V> extends RemoteCacheDecorator<K, V> {
 						// Do nothing
 					}
 
+					@SuppressWarnings("FutureReturnValueIgnored")
 					@Override
 					public void afterCompletion(int status) {
 						// Remove TX entry (outside of TX scope) without blocking
@@ -193,6 +195,7 @@ public class ReadForUpdateRemoteCache<K, V> extends RemoteCacheDecorator<K, V> {
 		return this.readForUpdateAsync(RemoteCache::getWithMetadataAsync, key);
 	}
 
+	@SuppressWarnings("FutureReturnValueIgnored")
 	private <T> CompletableFuture<T> readForUpdateAsync(BiFunction<RemoteCache<K, V>, K, CompletableFuture<T>> operation, K key) {
 		try (Context<Transaction> suspended = this.contextFactory.suspendWithContext()) {
 			Transaction suspendedTx = suspended.get();
@@ -225,6 +228,7 @@ public class ReadForUpdateRemoteCache<K, V> extends RemoteCacheDecorator<K, V> {
 		};
 	}
 
+	@SuppressWarnings("FutureReturnValueIgnored")
 	@Override
 	public CompletableFuture<Map<K, V>> getAllAsync(Set<?> keys) {
 		if (keys.isEmpty()) return CompletableFutures.completedEmptyMap();
@@ -251,6 +255,7 @@ public class ReadForUpdateRemoteCache<K, V> extends RemoteCacheDecorator<K, V> {
 		}
 	}
 
+	@SuppressWarnings("FutureReturnValueIgnored")
 	private CompletableFuture<Map<K, Synchronization>> createSynchronizationStage(Set<?> keys, Transaction suspendedTx) {
 		Map<K, Synchronization> synchronizations = new ConcurrentHashMap<>();
 		List<Throwable> exceptions = new CopyOnWriteArrayList<>();

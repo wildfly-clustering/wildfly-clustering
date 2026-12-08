@@ -15,7 +15,7 @@ import org.wildfly.clustering.function.BiPredicate;
  * @author Paul Ferraro
  * @param <T> the type of this marshaller
  */
-public interface Marshallable<T> extends Readable<T>, Writable<T>, BiPredicate<ImmutableSerializationContext, T> {
+public interface Marshallable<T> extends Reader<T>, Writer<T>, BiPredicate<ImmutableSerializationContext, T> {
 
 	/**
 	 * Computes the size of the specified object.

@@ -6,6 +6,7 @@
 package org.wildfly.clustering.marshalling.protostream.util;
 
 import java.io.IOException;
+import java.time.Instant;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.TimeZone;
@@ -30,7 +31,7 @@ public enum CalendarMarshaller implements ProtoStreamMarshaller<Calendar> {
 	private static final int FIRST_DAY_OF_WEEK_INDEX = 5;
 	private static final int MIN_DAYS_IN_FIRST_WEEK_INDEX = 6;
 
-	private static final Calendar DEFAULT = new Calendar.Builder().setInstant(0).build();
+	private static final Calendar DEFAULT = new Calendar.Builder().setInstant(Instant.EPOCH.toEpochMilli()).build();
 
 	@Override
 	public Calendar readFrom(ProtoStreamReader reader) throws IOException {
@@ -58,9 +59,8 @@ public enum CalendarMarshaller implements ProtoStreamMarshaller<Calendar> {
 		if (!type.equals(DEFAULT.getCalendarType())) {
 			writer.writeString(TYPE_INDEX, type);
 		}
-		Date time = calendar.getTime();
-		if (!time.equals(DEFAULT.getTime())) {
-			writer.writeObject(TIME_INDEX, time);
+		if (calendar.getTimeInMillis() != DEFAULT.getTimeInMillis()) {
+			writer.writeObject(TIME_INDEX, calendar.getTime());
 		}
 		boolean lenient = calendar.isLenient();
 		if (lenient != DEFAULT.isLenient()) {

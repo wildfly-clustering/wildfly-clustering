@@ -15,7 +15,7 @@ import org.kohsuke.MetaInfServices;
  */
 @MetaInfServices(AddressGenerator.class)
 public class ExtendedUUIDGenerator implements AddressGenerator {
-
+	@Deprecated
 	@Override
 	public Address generateAddress() {
 		return this.generateAddress(null);

@@ -6,6 +6,7 @@ package org.wildfly.clustering.server.immutable;
 
 import java.io.File;
 import java.lang.annotation.Annotation;
+import java.lang.reflect.Array;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.MathContext;
@@ -45,6 +46,7 @@ import java.util.Collections;
 import java.util.Currency;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.TimeZone;
 import java.util.UUID;
 import java.util.stream.Stream;
@@ -54,8 +56,21 @@ import java.util.stream.Stream;
  * @author Paul Ferraro
  */
 enum DefaultImmutability implements Immutability {
-
-	IDENTITY(Immutability.identity(List.of(
+	NULL() {
+		@Override
+		public boolean test(Object object) {
+			return object == null;
+		}
+	},
+	ZERO_LENGTH_ARRAY() {
+		@Override
+		public boolean test(Object object) {
+			return object.getClass().isArray() && (Array.getLength(object) == 0);
+		}
+	},
+	IDENTITY() {
+		@SuppressWarnings("Immutable")
+		private final Set<Object> singletons = UnmodifiableImmutability.identitySet(List.of(
 				Collections.emptyEnumeration(),
 				Collections.emptyIterator(),
 				Collections.emptyList(),
@@ -65,8 +80,16 @@ enum DefaultImmutability implements Immutability {
 				Collections.emptyNavigableSet(),
 				Collections.emptySet(),
 				Collections.emptySortedMap(),
-				Collections.emptySortedSet()))),
-	CLASS(Immutability.classes(List.of(
+				Collections.emptySortedSet()));
+
+		@Override
+		public boolean test(Object object) {
+			return this.singletons.contains(object);
+		}
+	},
+	CLASS() {
+		@SuppressWarnings("Immutable")
+		private final Set<Class<?>> classes = UnmodifiableImmutability.identitySet(List.of(
 				BigDecimal.class,
 				BigInteger.class,
 				Boolean.class,
@@ -107,8 +130,16 @@ enum DefaultImmutability implements Immutability {
 				ZoneOffsetTransition.class,
 				ZoneOffsetTransitionRule.class,
 				ZoneRules.class,
-				ZonedDateTime.class))),
-	ABSTRACT_CLASS(Immutability.instanceOf(List.of(
+				ZonedDateTime.class));
+
+		@Override
+		public boolean test(Object object) {
+			return (object == null) || this.classes.contains(object.getClass());
+		}
+	},
+	ABSTRACT_CLASS() {
+		@SuppressWarnings("Immutable")
+		private final List<Class<?>> classes = List.of(
 				Chronology.class,
 				ChronoLocalDate.class,
 				Clock.class,
@@ -119,24 +150,23 @@ enum DefaultImmutability implements Immutability {
 				TemporalField.class,
 				TemporalUnit.class,
 				TimeZone.class, // Strictly speaking, this class is mutable, although in practice it is never mutated.
-				ZoneId.class))),
-	ANNOTATION(new Immutability() {
+				ZoneId.class);
+
+		@Override
+		public boolean test(Object object) {
+			if (object == null) return true;
+			for (Class<?> immutableClass : this.classes) {
+				if (immutableClass.isInstance(object)) return true;
+			}
+			return false;
+		}
+	},
+	ANNOTATION() {
 		// Match any @Immutable annotation
 		// e.g. JCIP, Hibernate, or auto-generated classes (e.g. via Immutables library)
 		@Override
 		public boolean test(Object object) {
 			return (object == null) || Stream.of(object.getClass().getAnnotations()).map(Annotation::annotationType).map(Class::getSimpleName).anyMatch("Immutable"::equals);
 		}
-	}),
-	;
-	private final Immutability immutability;
-
-	DefaultImmutability(Immutability immutability) {
-		this.immutability = immutability;
-	}
-
-	@Override
-	public boolean test(Object object) {
-		return this.immutability.test(object);
-	}
+	},
 }

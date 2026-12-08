@@ -58,7 +58,7 @@ public class ResolvedClassField implements Field<Class<?>>, FieldMarshaller<Clas
 		while (!reader.isAtEnd()) {
 			int tag = reader.readTag();
 			if (WireType.getTagFieldNumber(tag) == this.classLoaderIndex) {
-				loader = this.resolver.resolve((reader.readString()));
+				loader = this.resolver.resolve(reader.readString());
 			} else {
 				reader.skipField(tag);
 			}
@@ -66,10 +66,11 @@ public class ResolvedClassField implements Field<Class<?>>, FieldMarshaller<Clas
 		try {
 			return loader.loadClass(className);
 		} catch (ClassNotFoundException e) {
-			throw new IllegalArgumentException(className);
+			throw new IllegalArgumentException(className, e);
 		}
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, Class<?> targetClass) throws IOException {
 		Scalar.STRING.writeTo(writer, targetClass.getName());

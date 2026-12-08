@@ -21,12 +21,14 @@ public enum AddressGenerator implements org.jgroups.stack.AddressGenerator {
 	/** Generates {@link ExtendedUUID} instances */
 	EXTENDED_UUID(ExtendedUUID::randomUUID),
 	;
+	@SuppressWarnings("Immutable")
 	private final Function<String, Address> factory;
 
 	AddressGenerator(Function<String, Address> factory) {
 		this.factory = factory;
 	}
 
+	@SuppressWarnings("InlineMeSuggester")
 	@Override
 	@Deprecated
 	public Address generateAddress() {

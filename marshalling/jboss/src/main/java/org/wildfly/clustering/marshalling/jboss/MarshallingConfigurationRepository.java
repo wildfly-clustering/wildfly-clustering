@@ -43,6 +43,7 @@ public interface MarshallingConfigurationRepository {
 	 * @param context the marshalling context
 	 * @return a marshalling configuration repository
 	 */
+	@SuppressWarnings("EnumOrdinal")
 	static <C, E extends Enum<E> & Function<C, MarshallingConfiguration>> MarshallingConfigurationRepository from(E current, C context) {
 		return from(current.ordinal() + 1, EnumSet.allOf(current.getDeclaringClass()).stream().map(c -> c.apply(context)).toArray(MarshallingConfiguration[]::new));
 	}

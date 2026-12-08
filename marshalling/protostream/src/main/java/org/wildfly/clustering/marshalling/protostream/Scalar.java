@@ -345,7 +345,7 @@ public enum Scalar implements ScalarMarshaller<Object> {
 		}
 	}),
 	;
-
+	@SuppressWarnings("Immutable")
 	private final ScalarMarshaller<?> marshaller;
 
 	Scalar(ScalarMarshaller<?> marshaller) {

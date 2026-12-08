@@ -23,7 +23,7 @@ public interface ProtoStreamSizeOperation extends ProtoStreamOperation {
 	 * @param value the object to be sized
 	 * @return the computed size
 	 */
-	<T> OptionalInt computeSize(Writable<T> operation, T value);
+	<T> OptionalInt computeSize(Writer<T> operation, T value);
 
 	/**
 	 * Computes the marshalled size of the protobuf tag containing the specified field index and wire type.

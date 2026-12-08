@@ -28,7 +28,6 @@ public enum YearMonthMarshaller implements ProtoStreamMarshaller<YearMonth> {
 	/** Singleton instance */
 	INSTANCE;
 
-	private static final Month[] MONTHS = Month.values();
 	private static final YearMonth DEFAULT = YearMonth.of(YearMarshaller.INSTANCE.createInitialValue().getValue(), Month.JANUARY);
 
 	private static final int YEAR_INDEX = 1;
@@ -44,7 +43,7 @@ public enum YearMonthMarshaller implements ProtoStreamMarshaller<YearMonth> {
 			if (yearReader.contains(index)) {
 				result = result.withYear(yearReader.readField(Year.of(result.getYear())).getValue());
 			} else if (index == MONTH_INDEX) {
-				result = result.withMonth(MONTHS[reader.readEnum()].getValue());
+				result = result.withMonth(reader.readEnum(Month.class).getValue());
 			} else {
 				reader.skipField(tag);
 			}
@@ -60,7 +59,7 @@ public enum YearMonthMarshaller implements ProtoStreamMarshaller<YearMonth> {
 		}
 		Month month = value.getMonth();
 		if (month != DEFAULT.getMonth()) {
-			writer.writeEnum(MONTH_INDEX, month.ordinal());
+			writer.writeEnum(MONTH_INDEX, month);
 		}
 	}
 

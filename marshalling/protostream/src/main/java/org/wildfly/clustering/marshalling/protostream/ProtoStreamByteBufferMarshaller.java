@@ -45,7 +45,7 @@ public class ProtoStreamByteBufferMarshaller extends AbstractByteBufferMarshalle
 	@Override
 	public OptionalInt size(Object object) {
 		try (Context<ClassLoader> loader = this.contextProvider.get()) {
-			ProtoStreamMarshaller.SizeContext context = this.context.createSizeContext();
+			ProtoStreamTagMarshaller.SizeContext context = this.context.createSizeContext();
 			ProtoStreamSizeOperation operation = new DefaultProtoStreamSizeOperation(context, this.context);
 			return this.marshaller.size(operation, new Any(object));
 		} catch (Throwable e) {

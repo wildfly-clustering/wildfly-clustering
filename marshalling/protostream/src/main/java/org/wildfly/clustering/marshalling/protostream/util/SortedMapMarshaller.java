@@ -65,6 +65,7 @@ public class SortedMapMarshaller<K, V, T extends SortedMap<K, V>> extends Abstra
 		return map;
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, T map) throws IOException {
 		super.writeTo(writer, map);

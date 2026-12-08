@@ -50,12 +50,12 @@ class UnmodifiableImmutability implements Immutability {
 		this.elementImmutability = elementImmutability;
 	}
 
-	static <T> Set<T> identitySet(Collection<T> collection) {
+	static <T> Set<T> identitySet(Collection<? extends T> collection) {
 		Set<T> set = !collection.isEmpty() ? Collections.newSetFromMap(new IdentityHashMap<>(collection.size())) : Set.of();
 		if (!collection.isEmpty()) {
 			set.addAll(collection);
 		}
-		return set;
+		return set.isEmpty() ? set : Collections.unmodifiableSet(set);
 	}
 
 	@Override

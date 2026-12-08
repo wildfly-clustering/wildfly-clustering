@@ -38,6 +38,7 @@ public class EnumMarshaller<E extends Enum<E>> implements org.infinispan.protost
 		return this.values[ordinal];
 	}
 
+	@SuppressWarnings("EnumOrdinal")
 	@Override
 	public int encode(E value) {
 		return value.ordinal();
@@ -45,7 +46,7 @@ public class EnumMarshaller<E extends Enum<E>> implements org.infinispan.protost
 
 	@Override
 	public E readFrom(ProtoStreamReader reader) throws IOException {
-		E result = this.values[DEFAULT_ORDINAL];
+		E result = this.decode(DEFAULT_ORDINAL);
 		while (!reader.isAtEnd()) {
 			int tag = reader.readTag();
 			switch (WireType.getTagFieldNumber(tag)) {
@@ -58,7 +59,7 @@ public class EnumMarshaller<E extends Enum<E>> implements org.infinispan.protost
 
 	@Override
 	public void writeTo(ProtoStreamWriter writer, E value) throws IOException {
-		if (value.ordinal() != DEFAULT_ORDINAL) {
+		if (this.encode(value) != DEFAULT_ORDINAL) {
 			writer.writeEnum(ORDINAL_INDEX, value);
 		}
 	}

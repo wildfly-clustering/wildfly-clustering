@@ -143,6 +143,7 @@ enum AnyField implements Field<Object> {
 	ANNOTATION(AnnotationMarshaller.INSTANCE),
 	;
 	private static final AnyField[] VALUES = AnyField.values();
+	@SuppressWarnings("IdentityHashMapUsage")
 	private static final Map<Class<?>, AnyField> TYPES = new IdentityHashMap<>();
 	static {
 		Set<Class<?>> ignored = Set.of(Object.class, Enum.class, Annotation.class);
@@ -153,7 +154,7 @@ enum AnyField implements Field<Object> {
 			}
 		}
 	}
-
+	@SuppressWarnings("Immutable")
 	private final FieldMarshaller<Object> marshaller;
 
 	AnyField(ScalarMarshaller<?> marshaller) {
@@ -165,6 +166,7 @@ enum AnyField implements Field<Object> {
 		this.marshaller = (FieldMarshaller<Object>) marshaller;
 	}
 
+	@SuppressWarnings("EnumOrdinal")
 	@Override
 	public int getIndex() {
 		return this.ordinal() + 1;

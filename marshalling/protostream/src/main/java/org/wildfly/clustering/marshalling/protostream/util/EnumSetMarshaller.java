@@ -55,7 +55,7 @@ class EnumSetMarshaller<E extends Enum<E>> implements ProtoStreamMarshaller<Enum
 					bits = reader.readObject(BitSet.class);
 					break;
 				case ELEMENT_INDEX:
-					elements.accept(reader.readUInt32());
+					elements.accept(reader.readEnum());
 					break;
 				default:
 					reader.skipField(tag);
@@ -76,6 +76,7 @@ class EnumSetMarshaller<E extends Enum<E>> implements ProtoStreamMarshaller<Enum
 		return complement ? EnumSet.complementOf(set) : set;
 	}
 
+	@SuppressWarnings("EnumOrdinal")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, EnumSet<E> set) throws IOException {
 		Class<E> enumClass = this.findEnumClass(set);
@@ -96,7 +97,7 @@ class EnumSetMarshaller<E extends Enum<E>> implements ProtoStreamMarshaller<Enum
 			writer.writeObject(BITS_INDEX, bits);
 		} else {
 			for (E value : targetSet) {
-				writer.writeUInt32(ELEMENT_INDEX, value.ordinal());
+				writer.writeEnum(ELEMENT_INDEX, value.ordinal());
 			}
 		}
 	}

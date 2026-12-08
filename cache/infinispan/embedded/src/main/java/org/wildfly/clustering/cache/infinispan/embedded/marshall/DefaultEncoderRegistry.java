@@ -51,6 +51,7 @@ public class DefaultEncoderRegistry implements EncoderRegistry, Function<Map.Ent
 		return this.types.containsKey(Map.entry(fromType, toType)) || this.transcoders.stream().anyMatch(transcoder -> transcoder.supportsConversion(fromType, toType));
 	}
 
+	@SuppressWarnings("ModifyCollectionInEnhancedForLoop")
 	@Override
 	public void unregisterTranscoder(MediaType type) {
 		List<Transcoder> supporting = this.transcoders.stream().filter(transcoder -> transcoder.supports(type)).toList();

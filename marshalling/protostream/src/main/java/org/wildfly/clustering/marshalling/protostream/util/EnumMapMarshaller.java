@@ -34,6 +34,7 @@ class EnumMapMarshaller<E extends Enum<E>> implements ProtoStreamMarshaller<Enum
 	@SuppressWarnings("unchecked")
 	private final Function<EnumMap<E, Object>, Class<E>> keyClassHandle = Reflect.getVarHandle((Class<EnumMap<E, Object>>) (Class<?>) EnumMap.class, (Class<Class<E>>) (Class<?>) Class.class);
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public EnumMap<E, Object> readFrom(ProtoStreamReader reader) throws IOException {
 		Class<E> enumClass = null;

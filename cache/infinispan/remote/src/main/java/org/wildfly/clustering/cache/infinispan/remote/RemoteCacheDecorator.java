@@ -102,6 +102,7 @@ public class RemoteCacheDecorator<K, V> extends BlockingBasicCacheDecorator<K, V
 		return this.container;
 	}
 
+	@Deprecated(forRemoval = true)
 	@Override
 	public Marshaller getMarshaller() {
 		return this.cache.getMarshaller();
@@ -129,12 +130,12 @@ public class RemoteCacheDecorator<K, V> extends BlockingBasicCacheDecorator<K, V
 
 	@Override
 	public CompletableFuture<V> putAsync(K key, V value) {
-		return this.putAsync(key, value, DEFAULT_LIFESPAN.getSeconds(), TimeUnit.SECONDS);
+		return this.putAsync(key, value, DEFAULT_LIFESPAN.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
 	public CompletableFuture<V> putAsync(K key, V value, long lifespan, TimeUnit lifespanUnit) {
-		return this.putAsync(key, value, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.getSeconds(), TimeUnit.SECONDS);
+		return this.putAsync(key, value, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
@@ -144,12 +145,12 @@ public class RemoteCacheDecorator<K, V> extends BlockingBasicCacheDecorator<K, V
 
 	@Override
 	public CompletableFuture<Void> putAllAsync(Map<? extends K, ? extends V> data) {
-		return this.putAllAsync(data, DEFAULT_LIFESPAN.getSeconds(), TimeUnit.SECONDS);
+		return this.putAllAsync(data, DEFAULT_LIFESPAN.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
 	public CompletableFuture<Void> putAllAsync(Map<? extends K, ? extends V> data, long lifespan, TimeUnit lifespanUnit) {
-		return this.putAllAsync(data, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.getSeconds(), TimeUnit.SECONDS);
+		return this.putAllAsync(data, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
@@ -159,12 +160,12 @@ public class RemoteCacheDecorator<K, V> extends BlockingBasicCacheDecorator<K, V
 
 	@Override
 	public CompletableFuture<V> putIfAbsentAsync(K key, V value) {
-		return this.putIfAbsentAsync(key, value, DEFAULT_LIFESPAN.getSeconds(), TimeUnit.SECONDS);
+		return this.putIfAbsentAsync(key, value, DEFAULT_LIFESPAN.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
 	public CompletableFuture<V> putIfAbsentAsync(K key, V value, long lifespan, TimeUnit lifespanUnit) {
-		return this.putIfAbsentAsync(key, value, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.getSeconds(), TimeUnit.SECONDS);
+		return this.putIfAbsentAsync(key, value, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
@@ -174,12 +175,12 @@ public class RemoteCacheDecorator<K, V> extends BlockingBasicCacheDecorator<K, V
 
 	@Override
 	public CompletableFuture<V> replaceAsync(K key, V value) {
-		return this.replaceAsync(key, value, DEFAULT_LIFESPAN.getSeconds(), TimeUnit.SECONDS);
+		return this.replaceAsync(key, value, DEFAULT_LIFESPAN.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
 	public CompletableFuture<V> replaceAsync(K key, V value, long lifespan, TimeUnit lifespanUnit) {
-		return this.replaceAsync(key, value, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.getSeconds(), TimeUnit.SECONDS);
+		return this.replaceAsync(key, value, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
@@ -189,12 +190,12 @@ public class RemoteCacheDecorator<K, V> extends BlockingBasicCacheDecorator<K, V
 
 	@Override
 	public CompletableFuture<Boolean> replaceAsync(K key, V oldValue, V newValue) {
-		return this.replaceAsync(key, oldValue, newValue, DEFAULT_LIFESPAN.getSeconds(), TimeUnit.SECONDS);
+		return this.replaceAsync(key, oldValue, newValue, DEFAULT_LIFESPAN.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
 	public CompletableFuture<Boolean> replaceAsync(K key, V oldValue, V newValue, long lifespan, TimeUnit lifespanUnit) {
-		return this.replaceAsync(key, oldValue, newValue, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.getSeconds(), TimeUnit.SECONDS);
+		return this.replaceAsync(key, oldValue, newValue, lifespan, lifespanUnit, DEFAULT_MAX_IDLE.toSeconds(), TimeUnit.SECONDS);
 	}
 
 	@Override
@@ -287,6 +288,7 @@ public class RemoteCacheDecorator<K, V> extends BlockingBasicCacheDecorator<K, V
 		this.cache.removeClientListener(listener);
 	}
 
+	@SuppressWarnings("TypeParameterUnusedInFormals")
 	@Override
 	public <T> T execute(String taskName, Map<String, ?> params) {
 		return this.cache.execute(taskName, params);
@@ -354,12 +356,12 @@ public class RemoteCacheDecorator<K, V> extends BlockingBasicCacheDecorator<K, V
 
 	@Override
 	public boolean replaceWithVersion(K key, V newValue, long version) {
-		return this.replaceWithVersion(key, newValue, version, (int) DEFAULT_LIFESPAN.getSeconds());
+		return this.replaceWithVersion(key, newValue, version, (int) DEFAULT_LIFESPAN.toSeconds());
 	}
 
 	@Override
 	public boolean replaceWithVersion(K key, V newValue, long version, int lifespanSeconds) {
-		return this.replaceWithVersion(key, newValue, version, lifespanSeconds, (int) DEFAULT_MAX_IDLE.getSeconds());
+		return this.replaceWithVersion(key, newValue, version, lifespanSeconds, (int) DEFAULT_MAX_IDLE.toSeconds());
 	}
 
 	@Override
@@ -374,12 +376,12 @@ public class RemoteCacheDecorator<K, V> extends BlockingBasicCacheDecorator<K, V
 
 	@Override
 	public CompletableFuture<Boolean> replaceWithVersionAsync(K key, V newValue, long version) {
-		return this.replaceWithVersionAsync(key, newValue, version, (int) DEFAULT_LIFESPAN.getSeconds());
+		return this.replaceWithVersionAsync(key, newValue, version, (int) DEFAULT_LIFESPAN.toSeconds());
 	}
 
 	@Override
 	public CompletableFuture<Boolean> replaceWithVersionAsync(K key, V newValue, long version, int lifespanSeconds) {
-		return this.replaceWithVersionAsync(key, newValue, version, lifespanSeconds, (int) DEFAULT_MAX_IDLE.getSeconds());
+		return this.replaceWithVersionAsync(key, newValue, version, lifespanSeconds, (int) DEFAULT_MAX_IDLE.toSeconds());
 	}
 
 	@Override

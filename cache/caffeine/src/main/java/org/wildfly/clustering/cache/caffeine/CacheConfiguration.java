@@ -79,7 +79,8 @@ public interface CacheConfiguration<K, V> {
 		 * @param evictable a predicate indicating whether a given entry is evictable.
 		 * @return a reference to this builder
 		 */
-		default Builder<K, V> evictableWhen(Predicate<K> evictable) {
+		@SuppressWarnings("ReferenceEquality")
+		default Builder<K, V> evictableWhen(Predicate<? super K> evictable) {
 			return this.evictableWhen((evictable != org.wildfly.clustering.function.Predicate.of(true)) ? org.wildfly.clustering.function.BiPredicate.former(evictable) : org.wildfly.clustering.function.BiPredicate.of(true));
 		}
 
@@ -88,7 +89,8 @@ public interface CacheConfiguration<K, V> {
 		 * @param evictable a predicate indicating whether a given entry is evictable.
 		 * @return a reference to this builder
 		 */
-		default Builder<K, V> evictableWhen(BiPredicate<K, V> evictable) {
+		@SuppressWarnings("ReferenceEquality")
+		default Builder<K, V> evictableWhen(BiPredicate<? super K, ? super V> evictable) {
 			return this.withWeigher((evictable != org.wildfly.clustering.function.BiPredicate.of(true)) ? new Weigher<>() {
 				@Override
 				public int weigh(K key, V value) {

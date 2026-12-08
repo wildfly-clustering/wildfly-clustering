@@ -263,6 +263,7 @@ public class RemoteCacheStore<K, V> implements NonBlockingStore<K, V> {
 		return !publishers.isEmpty() ? Flowable.concat(publishers).filter(entry -> filter.test(entry.getKey())).map(this.entryMapper).observeOn(Schedulers.from(this.executor)) : Flowable.empty();
 	}
 
+	@SuppressWarnings("FutureReturnValueIgnored")
 	@Override
 	public CompletionStage<Void> clear() {
 		CompletableFuture<Void> result = new CompletableFuture<>();
@@ -300,6 +301,7 @@ public class RemoteCacheStore<K, V> implements NonBlockingStore<K, V> {
 		return internalCache.ping().handle((response, e) -> (e == null) && response.isSuccess());
 	}
 
+	@SuppressWarnings("FutureReturnValueIgnored")
 	@Override
 	public CompletionStage<Long> size(IntSet segments) {
 		CompletableFuture<Long> result = new CompletableFuture<>();
@@ -378,6 +380,7 @@ public class RemoteCacheStore<K, V> implements NonBlockingStore<K, V> {
 		return result;
 	}
 
+	@SuppressWarnings("FutureReturnValueIgnored")
 	@Override
 	public CompletionStage<Void> removeSegments(IntSet segments) {
 		CompletableFuture<Void> result = new CompletableFuture<>();

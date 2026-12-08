@@ -148,14 +148,14 @@ public class DefaultProtoStreamReader extends AbstractProtoStreamOperation imple
 
 	@Override
 	public int pushLimit(int limit) throws IOException {
-		this.depth += 1L;
+		this.depth += 1;
 		return this.reader.pushLimit(limit);
 	}
 
 	@Override
 	public void popLimit(int oldLimit) {
 		this.reader.popLimit(oldLimit);
-		this.depth -= 1L;
+		this.depth -= 1;
 	}
 
 	@Override
@@ -404,6 +404,7 @@ public class DefaultProtoStreamReader extends AbstractProtoStreamOperation imple
 
 	private static class DefaultProtoStreamReaderContext implements ProtoStreamReaderContext {
 		private static final int REFERENCE_INITIAL_CAPACITY = 128;
+		@SuppressWarnings("IdentityHashMapUsage")
 		private final Map<Object, Boolean> objects = new IdentityHashMap<>(REFERENCE_INITIAL_CAPACITY);
 		private final List<Object> references = new ArrayList<>(REFERENCE_INITIAL_CAPACITY);
 

@@ -22,8 +22,9 @@ public enum MapOperations implements Operations<Map<Object, Object>> {
 	/** {@link TreeMap} */
 	TREE(TreeMap::new, TreeMap::new),
 	;
-
+	@SuppressWarnings("Immutable")
 	private final Supplier<Map<Object, Object>> factory;
+	@SuppressWarnings("Immutable")
 	private final UnaryOperator<Map<Object, Object>> copier;
 
 	MapOperations(Supplier<Map<Object, Object>> factory, UnaryOperator<Map<Object, Object>> copier) {

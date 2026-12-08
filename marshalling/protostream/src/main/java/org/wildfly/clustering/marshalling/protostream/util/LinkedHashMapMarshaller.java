@@ -24,6 +24,7 @@ import org.wildfly.clustering.marshalling.protostream.ProtoStreamWriter;
  * @param <K> the map key type
  * @param <V> the map value type
  */
+@SuppressWarnings("NonApiType")
 public class LinkedHashMapMarshaller<K, V> extends AbstractMapMarshaller<K, V, LinkedHashMap<K, V>> {
 	static final ProtoStreamMarshaller<?> INSTANCE = new LinkedHashMapMarshaller<>();
 

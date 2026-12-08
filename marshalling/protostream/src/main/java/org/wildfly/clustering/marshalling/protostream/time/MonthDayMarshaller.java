@@ -22,7 +22,6 @@ public enum MonthDayMarshaller implements ProtoStreamMarshaller<MonthDay> {
 	/** Singleton instance */
 	INSTANCE;
 
-	private static final Month[] MONTHS = Month.values();
 	private static final MonthDay DEFAULT = MonthDay.of(Month.JANUARY, 1);
 
 	private static final int MONTH_INDEX = 1;
@@ -35,7 +34,7 @@ public enum MonthDayMarshaller implements ProtoStreamMarshaller<MonthDay> {
 			int tag = reader.readTag();
 			int index = WireType.getTagFieldNumber(tag);
 			switch (index) {
-				case MONTH_INDEX -> result = result.with(MONTHS[reader.readEnum()]);
+				case MONTH_INDEX -> result = result.with(reader.readEnum(Month.class));
 				case DAY_OF_MONTH_INDEX -> result = result.withDayOfMonth(reader.readUInt32() + 1);
 				default -> reader.skipField(tag);
 			}
@@ -47,7 +46,7 @@ public enum MonthDayMarshaller implements ProtoStreamMarshaller<MonthDay> {
 	public void writeTo(ProtoStreamWriter writer, MonthDay value) throws IOException {
 		Month month = value.getMonth();
 		if (month != DEFAULT.getMonth()) {
-			writer.writeEnum(MONTH_INDEX, month.ordinal());
+			writer.writeEnum(MONTH_INDEX, month);
 		}
 		int dayOfMonth = value.getDayOfMonth();
 		if (dayOfMonth != DEFAULT.getDayOfMonth()) {

@@ -25,13 +25,15 @@ public interface DataOutput extends java.io.DataOutput {
 
 	@Override
 	default void writeBytes(String value) throws IOException {
-		this.write(value.getBytes());
+		for (int i = 0; i < value.length(); ++i) {
+			this.writeByte(value.charAt(i));
+		}
 	}
 
 	@Override
 	default void writeChars(String value) throws IOException {
 		for (int i = 0; i < value.length(); ++i) {
-			this.writeByte(value.charAt(i));
+			this.writeShort(value.charAt(i));
 		}
 	}
 }

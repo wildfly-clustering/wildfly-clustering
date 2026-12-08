@@ -5,7 +5,6 @@
 
 package org.wildfly.clustering.server.immutable;
 
-import java.lang.reflect.Array;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Set;
@@ -66,11 +65,6 @@ public interface Immutability extends Predicate<Object> {
 
 			@Override
 			public boolean test(Object object) {
-				if (object == null) return true;
-				// Arrays of non-zero length are inherently mutable
-				if (object.getClass().isArray()) {
-					return Array.getLength(object) == 0;
-				}
 				for (Immutability immutability : immutabilities) {
 					if (immutability.test(object)) {
 						return true;

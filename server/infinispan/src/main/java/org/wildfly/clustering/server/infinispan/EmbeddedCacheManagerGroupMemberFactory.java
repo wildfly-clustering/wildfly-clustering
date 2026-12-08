@@ -24,6 +24,7 @@ public class EmbeddedCacheManagerGroupMemberFactory implements CacheContainerGro
 		this.localMember = new LocalEmbeddedCacheManagerGroupMember(configuration.getCacheContainer().getCacheManagerConfiguration().transport().nodeName());
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public CacheContainerGroupMember createGroupMember(Address address) {
 		return (address != Address.LOCAL) ? new EmbeddedCacheManagerGroupMember(address) : this.localMember;

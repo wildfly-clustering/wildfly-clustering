@@ -12,7 +12,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Parameter;
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.wildfly.clustering.function.BiFunction;
@@ -47,8 +47,8 @@ final class Reflect {
 	}
 
 	private static Field findField(Class<?> sourceClass, Class<?> fieldType) {
-		List<Field> assignableFields = new LinkedList<>();
 		Field[] fields = sourceClass.getDeclaredFields();
+		List<Field> assignableFields = new ArrayList<>(fields.length);
 		// Try first with precise type checking
 		for (Field field : fields) {
 			Class<?> type = field.getType();
@@ -95,7 +95,8 @@ final class Reflect {
 	}
 
 	private static Method findMethod(Class<?> sourceClass, MethodType type) {
-		List<Method> matchingMethods = new LinkedList<>();
+		Method[] methods = sourceClass.getDeclaredMethods();
+		List<Method> matchingMethods = new ArrayList<>(methods.length);
 		for (Method method : sourceClass.getDeclaredMethods()) {
 			if (!Modifier.isStatic(method.getModifiers()) && (method.getParameterCount() == type.parameterCount()) && (method.getReturnType() == type.returnType())) {
 				Parameter[] parameter = method.getParameters();

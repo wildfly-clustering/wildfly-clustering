@@ -6,8 +6,6 @@
 package org.wildfly.clustering.marshalling.protostream.reflect;
 
 import java.io.IOException;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.VarHandle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -40,26 +38,6 @@ public abstract class AbstractMemberMarshaller<T> implements ProtoStreamMarshall
 		for (Class<?> memberType : memberTypes) {
 			this.members.add(handleFactory.apply(type, memberType));
 		}
-	}
-
-	@SuppressWarnings("unchecked")
-	static <T, R> R invoke(MethodHandle handle, T parameter) {
-		try {
-			return (R) handle.invoke(parameter);
-		} catch (Throwable e) {
-			if (e instanceof RuntimeException exception) {
-				throw exception;
-			}
-			if (e instanceof Error error) {
-				throw error;
-			}
-			throw new IllegalStateException(e);
-		}
-	}
-
-	@SuppressWarnings("unchecked")
-	static <T, R> R read(VarHandle handle, T parameter) {
-		return (R) handle.get(parameter);
 	}
 
 	@Override

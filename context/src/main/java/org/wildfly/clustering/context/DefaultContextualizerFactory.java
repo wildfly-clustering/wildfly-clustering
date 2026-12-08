@@ -5,9 +5,10 @@
 package org.wildfly.clustering.context;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.ServiceLoader;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Default {@link Contextualizer} factory that applies a number of contexts.
@@ -17,16 +18,17 @@ public enum DefaultContextualizerFactory implements ContextualizerFactory {
 	/** The default extensible contextualizer factory */
 	INSTANCE;
 
-	private final List<ContextualizerFactory> factories = new LinkedList<>();
+	@SuppressWarnings("Immutable")
+	private final List<ContextualizerFactory> factories;
 
 	DefaultContextualizerFactory() {
-		this.factories.add(new ContextualizerFactory() {
+		ContextualizerFactory defaultContextualizerFactory = new ContextualizerFactory() {
 			@Override
 			public Contextualizer createContextualizer(ClassLoader loader) {
 				return Contextualizer.withContextProvider(ThreadContextClassLoaderReference.CURRENT.provide(loader));
 			}
-		});
-		ServiceLoader.load(ContextualizerFactory.class, ContextualizerFactory.class.getClassLoader()).forEach(DefaultContextualizerFactory.this.factories::add);
+		};
+		this.factories = Stream.concat(Stream.of(defaultContextualizerFactory), ServiceLoader.load(ContextualizerFactory.class, ContextualizerFactory.class.getClassLoader()).stream().map(ServiceLoader.Provider::get)).collect(Collectors.toUnmodifiableList());
 	}
 
 	@Override

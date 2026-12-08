@@ -79,7 +79,7 @@ public class HotRodSessionMetaDataFactory<C> implements SessionMetaDataFactory<S
 		context.getValue().ifPresent(creationMetaData::setMaxIdle);
 		SessionAccessMetaDataEntry accessMetaData = new DefaultSessionAccessMetaDataEntry();
 		CompletableFuture<?> creationStage = this.writeCreationMetaDataCache.putAsync(creationMetaDataKey, creationMetaData);
-		CompletableFuture<?> accessStage = this.writeAccessMetaDataCache.putAsync(accessMetaDataKey, accessMetaData, 0L, TimeUnit.SECONDS, creationMetaData.getMaxIdle().getSeconds(), TimeUnit.SECONDS);
+		CompletableFuture<?> accessStage = this.writeAccessMetaDataCache.putAsync(accessMetaDataKey, accessMetaData, 0L, TimeUnit.SECONDS, creationMetaData.getMaxIdle().toSeconds(), TimeUnit.SECONDS);
 		return CompletableFuture.allOf(creationStage, accessStage).thenApply(Function.of(new DefaultSessionMetaDataEntry<>(creationMetaData, accessMetaData)));
 	}
 

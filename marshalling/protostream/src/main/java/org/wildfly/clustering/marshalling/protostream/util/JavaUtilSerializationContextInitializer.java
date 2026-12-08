@@ -43,6 +43,7 @@ import org.wildfly.clustering.marshalling.protostream.reflect.SynchronizedDecora
  * Serialization context initializer for the {@link java.util} package.
  * @author Paul Ferraro
  */
+@SuppressWarnings("JdkObsolete")
 public class JavaUtilSerializationContextInitializer extends AbstractSerializationContextInitializer {
 	private static final ProtoStreamMarshaller<Collection<Object>> LINKED_LIST_MARSHALLER = new CollectionMarshaller<>(LinkedList::new);
 	private static final ProtoStreamMarshaller<Map<Object, Object>> HASH_MAP_MARSHALLER = new MapMarshaller<>(HashMap::new);

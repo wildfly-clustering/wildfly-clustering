@@ -51,6 +51,7 @@ public class CacheFactory<K, V> implements Function<CacheConfiguration<K, V>, Ca
 		return (Expiry<K, V>) NEVER;
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public Cache<K, V> apply(CacheConfiguration<K, V> configuration) {
 		@SuppressWarnings("unchecked")

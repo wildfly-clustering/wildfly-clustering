@@ -217,6 +217,7 @@ public class LocalSchedulerService<K> extends SimpleService implements Scheduler
 		this.setWhen(Predicate.and(Objects::nonNull, predicate), Supplier.of(null));
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	private void setWhen(Predicate<Map.Entry<Map.Entry<K, Instant>, Future<?>>> predicate, Supplier<Map.Entry<Map.Entry<K, Instant>, Future<?>>> factory) {
 		Map.Entry<Map.Entry<Map.Entry<K, Instant>, Future<?>>, Map.Entry<Map.Entry<K, Instant>, Future<?>>> entry = this.futureEntryReference.getWriter(predicate).set(factory);
 		Map.Entry<Map.Entry<K, Instant>, Future<?>> original = entry.getKey();
