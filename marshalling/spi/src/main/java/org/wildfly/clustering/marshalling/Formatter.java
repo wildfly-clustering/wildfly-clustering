@@ -113,6 +113,7 @@ public interface Formatter<T> {
 
 			@Override
 			public T parse(String value) {
+				@SuppressWarnings("StringSplitter")
 				String[] values = value.split(Pattern.quote(delimiter));
 				return wrapper.apply(formatter1.parse(values[0]), formatter2.parse(values[1]));
 			}

@@ -12,7 +12,7 @@ import java.util.ResourceBundle;
  */
 enum Logger implements System.Logger {
 	INSTANCE;
-
+	@SuppressWarnings("Immutable")
 	private final System.Logger logger = System.getLogger(Marshaller.class.getName());
 
 	@Override
