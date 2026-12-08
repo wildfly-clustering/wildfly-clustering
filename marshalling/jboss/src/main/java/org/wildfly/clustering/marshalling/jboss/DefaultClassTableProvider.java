@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.jboss.marshalling.ClassTable;
@@ -49,7 +50,7 @@ enum DefaultClassTableProvider implements Supplier<ClassTable> {
 			java.sql.Timestamp.class)),
 	/** Marshallable objects of {@link java.time}. */
 	TIME(List.of(
-			java.time.Clock.systemDefaultZone().getClass(),
+			java.time.Clock.systemUTC().getClass(),
 			java.time.DayOfWeek.class,
 			java.time.Duration.class,
 			java.time.Instant.class,
@@ -96,11 +97,11 @@ enum DefaultClassTableProvider implements Supplier<ClassTable> {
 			// Random access
 			Collections.checkedList(List.of(), Void.class).getClass(),
 			// Non-random access
-			Collections.checkedList(new java.util.LinkedList<>(), Void.class).getClass(),
+			Collections.checkedList(new java.util.ArrayList<>(0), Void.class).getClass(),
 			Collections.checkedMap(Map.of(), Void.class, Void.class).getClass(),
 			Collections.checkedNavigableMap(Collections.emptyNavigableMap(), Void.class, Void.class).getClass(),
 			Collections.checkedNavigableSet(Collections.emptyNavigableSet(), Void.class).getClass(),
-			Collections.checkedQueue(new java.util.LinkedList<>(), Void.class).getClass(),
+			Collections.checkedQueue(new java.util.ArrayDeque<>(0), Void.class).getClass(),
 			Collections.checkedSet(Set.of(), Void.class).getClass(),
 			Collections.checkedSortedMap(Collections.emptySortedMap(), Void.class, Void.class).getClass(),
 			Collections.checkedSortedSet(Collections.emptySortedSet(), Void.class).getClass(),
@@ -111,7 +112,7 @@ enum DefaultClassTableProvider implements Supplier<ClassTable> {
 			// Random access
 			Collections.synchronizedList(List.of()).getClass(),
 			// Sequential access
-			Collections.synchronizedList(new java.util.LinkedList<>()).getClass(),
+			Collections.synchronizedList(new java.util.ArrayList<>(0)).getClass(),
 			Collections.synchronizedMap(Map.of()).getClass(),
 			Collections.synchronizedNavigableMap(Collections.emptyNavigableMap()).getClass(),
 			Collections.synchronizedNavigableSet(Collections.emptyNavigableSet()).getClass(),
@@ -122,7 +123,7 @@ enum DefaultClassTableProvider implements Supplier<ClassTable> {
 			// Random access
 			Collections.unmodifiableList(List.of()).getClass(),
 			// Sequential access
-			Collections.unmodifiableList(new java.util.LinkedList<>()).getClass(),
+			Collections.unmodifiableList(new java.util.ArrayList<>(0)).getClass(),
 			Collections.unmodifiableMap(Map.of()).getClass(),
 			Collections.unmodifiableNavigableMap(Collections.emptyNavigableMap()).getClass(),
 			Collections.unmodifiableNavigableSet(Collections.emptyNavigableSet()).getClass(),
@@ -174,11 +175,11 @@ enum DefaultClassTableProvider implements Supplier<ClassTable> {
 		/** Marshallable objects of {@link org.wildfly.clustering.marshalling}. */
 		MARSHALLING(List.of(ByteBufferMarshalledKey.class, ByteBufferMarshalledValue.class)),
 	;
-
+	@SuppressWarnings("Immutable")
 	private final ClassTable table;
 
 	DefaultClassTableProvider(List<Class<?>> classes) {
-		this.table = new IdentityClassTable(classes.stream().map(DefaultClassTableProvider::findSerializableClasses).flatMap(List::stream).toList());
+		this.table = new IdentityClassTable(classes.stream().map(DefaultClassTableProvider::findSerializableClasses).flatMap(List::stream).collect(Collectors.toUnmodifiableList()));
 	}
 
 	private static List<Class<?>> findSerializableClasses(Class<?> targetClass) {

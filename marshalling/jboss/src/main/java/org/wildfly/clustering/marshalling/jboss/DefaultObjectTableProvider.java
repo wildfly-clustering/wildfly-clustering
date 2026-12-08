@@ -31,6 +31,7 @@ public enum DefaultObjectTableProvider implements Supplier<ObjectTable> {
 			Map.of(),
 			Set.of())),
 	;
+	@SuppressWarnings("Immutable")
 	private final ObjectTable table;
 
 	DefaultObjectTableProvider(List<Object> objects) {

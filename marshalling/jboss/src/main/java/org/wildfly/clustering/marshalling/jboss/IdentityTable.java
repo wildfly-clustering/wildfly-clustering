@@ -45,6 +45,7 @@ public interface IdentityTable<T> {
 	 */
 	static <T> IdentityTable<T> from(List<T> entries) {
 		IntSerializer indexSerializer = IndexSerializer.select(entries.size());
+		@SuppressWarnings("IdentityHashMapUsage")
 		Map<T, Integer> indexes = new IdentityHashMap<>(entries.size());
 		ListIterator<T> iterator = entries.listIterator();
 		while (iterator.hasNext()) {
