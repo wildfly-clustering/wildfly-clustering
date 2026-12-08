@@ -30,7 +30,7 @@ public class LocalRegistryTestCase {
 
 		doReturn(localMember).when(group).getLocalMember();
 
-		LocalRegistry<String, String> registry = LocalRegistry.of(group, entry, closeTask);
+		LocalRegistry<String, String> registry = new DefaultLocalRegistry<>(group, entry, closeTask);
 
 		assertThat(registry.getGroup()).isSameAs(group);
 		assertThat(registry.getEntry(localMember)).isSameAs(entry);
