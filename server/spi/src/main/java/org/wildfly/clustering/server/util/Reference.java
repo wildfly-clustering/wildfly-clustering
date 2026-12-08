@@ -51,7 +51,7 @@ public interface Reference<T> {
 	 * A reader of an object reference.
 	 * @param <V> the reader type
 	 */
-	interface Reader<V> extends java.util.function.Supplier<V> {
+	interface Reader<V> extends java.util.function.Supplier<V>, Runnable {
 		/**
 		 * Consumes the referenced value.
 		 * @param reader a consumer of the referenced value
@@ -67,6 +67,12 @@ public interface Reference<T> {
 		 * @return a mapped reader of this reference.
 		 */
 		<R> Reader<R> map(java.util.function.Function<? super V, ? extends R> mapper);
+
+		@SuppressWarnings("ReturnValueIgnored")
+		@Override
+		default void run() {
+			this.get();
+		}
 	}
 
 	/**

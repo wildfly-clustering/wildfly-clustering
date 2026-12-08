@@ -43,12 +43,12 @@ public class MutableHttpSession<C> extends ImmutableHttpSession<Session<C>> {
 
 	@Override
 	public void setAttribute(String name, Object value) {
-		this.attributesReader.map(Session.SET_ATTRIBUTE.composeUnary(Function.identity(), Function.of(Map.entry(name, value)))).get();
+		this.attributesReader.map(Session.SET_ATTRIBUTE.composeUnary(Function.identity(), Function.of(Map.entry(name, value)))).run();
 	}
 
 	@Override
 	public void removeAttribute(String name) {
-		this.attributesReader.map(Session.REMOVE_ATTRIBUTE.composeUnary(Function.identity(), Function.of(name))).get();
+		this.attributesReader.map(Session.REMOVE_ATTRIBUTE.composeUnary(Function.identity(), Function.of(name))).run();
 	}
 
 	@Override
