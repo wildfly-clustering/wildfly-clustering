@@ -26,6 +26,7 @@ public interface ChannelEmbeddedCacheManagerCommandDispatcherFactoryConfiguratio
 	@Override
 	default Function<Address, org.jgroups.Address> getAddressUnwrapper() {
 		return new Function<>() {
+			@SuppressWarnings("ReferenceEquality")
 			@Override
 			public org.jgroups.Address apply(Address address) {
 				return (address != Address.LOCAL) ? Address.toExtendedUUID(address) : ChannelEmbeddedCacheManagerCommandDispatcherFactoryConfiguration.this.getCommandDispatcherFactory().getGroup().getLocalMember().getId();

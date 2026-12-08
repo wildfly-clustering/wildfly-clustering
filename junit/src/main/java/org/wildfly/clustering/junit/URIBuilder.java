@@ -8,7 +8,7 @@ package org.wildfly.clustering.junit;
 import java.net.InetAddress;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -106,7 +106,7 @@ public interface URIBuilder extends RelativeURIBuilder {
 		AtomicReference<String> userInfoRef = new AtomicReference<>();
 		AtomicReference<String> hostRef = new AtomicReference<>(InetAddress.getLoopbackAddress().getHostName());
 		AtomicReference<OptionalInt> portRef = new AtomicReference<>(OptionalInt.empty());
-		List<String> paths = new LinkedList<>();
+		List<String> paths = new ArrayList<>(1);
 		Map<String, List<String>> parameters = new TreeMap<>();
 		AtomicReference<String> fragmentRef = new AtomicReference<>();
 		return new URIBuilder() {
@@ -148,7 +148,7 @@ public interface URIBuilder extends RelativeURIBuilder {
 
 			@Override
 			public URIBuilder addParameter(String name, String value) {
-				parameters.computeIfAbsent(name, key -> new LinkedList<>()).add(value);
+				parameters.computeIfAbsent(name, key -> new ArrayList<>(1)).add(value);
 				return this;
 			}
 
@@ -172,7 +172,7 @@ public interface URIBuilder extends RelativeURIBuilder {
 					builder.append(path);
 				}
 				String path = !builder.isEmpty() ? builder.toString() : null;
-				List<String> queryParameters = !parameters.isEmpty() ? new LinkedList<>() : List.of();
+				List<String> queryParameters = !parameters.isEmpty() ? new ArrayList<>(parameters.size()) : List.of();
 				if (!parameters.isEmpty()) {
 					for (Map.Entry<String, List<String>> entry : parameters.entrySet()) {
 						for (String value : entry.getValue()) {

@@ -39,6 +39,7 @@ public class UnaryGroupMemberAffinity<I> implements Function<I, CacheContainerGr
 		this.factory = factory;
 	}
 
+	@SuppressWarnings("ThreadPriorityCheck")
 	@Override
 	public CacheContainerGroupMember apply(I id) {
 		CacheContainerGroupMember member = null;
