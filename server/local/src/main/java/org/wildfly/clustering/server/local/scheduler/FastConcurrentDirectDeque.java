@@ -78,7 +78,7 @@ import java.util.function.Predicate;
  * @author Jason T. Grene
  * @param <E> the type of elements held in this deque
  */
-@SuppressWarnings({ "unqualified-field-access", "AssignmentExpression" })
+@SuppressWarnings({ "unqualified-field-access", "AssignmentExpression", "ReferenceEquality" })
 class FastConcurrentDirectDeque<E> extends AbstractCollection<E> implements ConcurrentDirectDeque<E>, Serializable {
 	//CHECKSTYLE:OFF
 	/*

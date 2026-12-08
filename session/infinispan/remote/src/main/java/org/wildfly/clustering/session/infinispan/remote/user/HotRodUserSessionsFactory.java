@@ -53,7 +53,7 @@ public class HotRodUserSessionsFactory<D, S> implements UserSessionsFactory<Map<
 
 	@Override
 	public CompletionStage<Map<D, S>> createValueAsync(String id, Void context) {
-		return CompletableFuture.completedStage(this.createValue(id, context));
+		return CompletableFuture.completedStage(this.createValue(id, null));
 	}
 
 	@Override

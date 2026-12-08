@@ -56,6 +56,7 @@ public interface TransactionContextFactory {
 				}
 			}
 
+			@SuppressWarnings("ReferenceEquality")
 			@Override
 			public Context<Transaction> resumeWithContext(Transaction tx) {
 				if (tx == null) return Context.empty();

@@ -119,7 +119,7 @@ public class ReadForUpdateRemoteCache<K, V> extends RemoteCacheDecorator<K, V> {
 				Instant timeout = Instant.now().plus(this.maxTxDuration);
 				AtomicInteger retries = new AtomicInteger(0);
 				return new SynchronizationFactory() {
-					@SuppressWarnings("ThreadPriorityCheck")
+					@SuppressWarnings({ "ThreadPriorityCheck", "ReferenceEquality" })
 					@Override
 					public CompletableFuture<Synchronization> apply(Xid txId) {
 						if (txId == null) {

@@ -302,6 +302,7 @@ public interface Predicate<V> extends java.util.function.Predicate<V>, ObjectOpe
 	 * @param <T> the argument type
 	 * @return a predicate that evaluates to true if and only if the argument is identical to the specified object.
 	 */
+	@SuppressWarnings("ReferenceEquality")
 	static <T> Predicate<T> identicalTo(T object) {
 		return new Predicate<>() {
 			@Override

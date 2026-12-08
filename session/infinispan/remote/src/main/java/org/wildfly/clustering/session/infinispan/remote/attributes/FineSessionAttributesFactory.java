@@ -73,7 +73,7 @@ public class FineSessionAttributesFactory<C, V> implements SessionAttributesFact
 
 	@Override
 	public CompletionStage<Map<String, Object>> createValueAsync(String id, Void context) {
-		return CompletableFuture.completedStage(this.createValue(id, context));
+		return CompletableFuture.completedStage(this.createValue(id, null));
 	}
 
 	@Override

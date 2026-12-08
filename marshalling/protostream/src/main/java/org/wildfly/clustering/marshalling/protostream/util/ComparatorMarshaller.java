@@ -44,6 +44,7 @@ public enum ComparatorMarshaller implements FieldSetMarshaller.Simple<Comparator
 		};
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, Comparator<?> comparator) throws IOException {
 		boolean natural = comparator == Comparator.naturalOrder();

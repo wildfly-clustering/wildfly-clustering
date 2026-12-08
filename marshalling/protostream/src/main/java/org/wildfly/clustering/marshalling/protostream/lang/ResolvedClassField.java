@@ -70,6 +70,7 @@ public class ResolvedClassField implements Field<Class<?>>, FieldMarshaller<Clas
 		}
 	}
 
+	@SuppressWarnings("ReferenceEquality")
 	@Override
 	public void writeTo(ProtoStreamWriter writer, Class<?> targetClass) throws IOException {
 		Scalar.STRING.writeTo(writer, targetClass.getName());
