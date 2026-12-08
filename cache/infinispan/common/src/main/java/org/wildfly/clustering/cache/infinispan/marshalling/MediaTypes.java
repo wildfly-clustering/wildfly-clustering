@@ -23,6 +23,7 @@ public enum MediaTypes implements Supplier<MediaType> {
 	/** WildFly ProtoStream */
 	WILDFLY_PROTOSTREAM(MediaType.APPLICATION_PROTOSTREAM.withParameter("agent", "wildfly")),
 	;
+	@SuppressWarnings("Immutable")
 	private final MediaType mediaType;
 
 	MediaTypes(MediaType mediaType) {

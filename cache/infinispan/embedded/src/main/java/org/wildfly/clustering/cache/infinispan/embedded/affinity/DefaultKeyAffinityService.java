@@ -55,7 +55,12 @@ import org.wildfly.clustering.context.DefaultThreadFactory;
 public class DefaultKeyAffinityService<K> implements KeyAffinityService<K>, Supplier<BlockingQueue<K>> {
 	static final int DEFAULT_QUEUE_SIZE = 100;
 	private static final ThreadFactory THREAD_FACTORY = new DefaultThreadFactory(DefaultKeyAffinityService.class, DefaultKeyAffinityService.class.getClassLoader());
-	private static final Function<Cache<?, ?>, ConsistentHash> CURRENT_CONSISTENT_HASH = cache -> cache.getAdvancedCache().getDistributionManager().getCacheTopology().getWriteConsistentHash();
+	private static final Function<Cache<?, ?>, ConsistentHash> CURRENT_CONSISTENT_HASH = new Function<>() {
+		@Override
+		public ConsistentHash apply(Cache<?, ?> cache) {
+			return cache.getAdvancedCache().getDistributionManager().getCacheTopology().getWriteConsistentHash();
+		}
+	};
 	private static final BiFunction<Cache<?, ?>, ConsistentHash, KeyDistribution> KEY_DISTRIBUTION_FACTORY = KeyDistribution::forConsistentHash;
 
 	private static final System.Logger LOGGER = System.getLogger(DefaultKeyAffinityService.class.getName());

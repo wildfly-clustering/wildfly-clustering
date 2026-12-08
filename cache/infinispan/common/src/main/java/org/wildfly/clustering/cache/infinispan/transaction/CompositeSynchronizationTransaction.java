@@ -5,8 +5,8 @@
 
 package org.wildfly.clustering.cache.infinispan.transaction;
 
+import java.util.ArrayDeque;
 import java.util.Deque;
-import java.util.LinkedList;
 
 import javax.transaction.xa.XAResource;
 import javax.transaction.xa.Xid;
@@ -26,7 +26,7 @@ import org.infinispan.commons.tx.TransactionImpl;
  */
 public class CompositeSynchronizationTransaction implements IdentifiedTransaction {
 	private final Transaction tx;
-	private final Deque<Synchronization> synchronizations = new LinkedList<>();
+	private final Deque<Synchronization> synchronizations = new ArrayDeque<>(0);
 
 	CompositeSynchronizationTransaction(Transaction tx) {
 		this.tx = tx;

@@ -32,7 +32,7 @@ public class FormatterKeyMapper implements TwoWayKey2StringMapper {
 			Formatter.Identity.INSTANCE.wrap(Integer.class, Integer::valueOf),
 			Formatter.Identity.INSTANCE.wrap(Long.class, Long::valueOf),
 			Formatter.Identity.INSTANCE.wrap(UUID.class, UUID::fromString));
-
+	@SuppressWarnings("IdentityHashMapUsage")
 	private final Map<Class<?>, Integer> indexes = new IdentityHashMap<>();
 	private final List<? extends Formatter<?>> formatters;
 	private final int padding;

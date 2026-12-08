@@ -78,7 +78,7 @@ import java.util.function.Predicate;
  * @author Jason T. Grene
  * @param <E> the type of elements held in this deque
  */
-@SuppressWarnings("unqualified-field-access")
+@SuppressWarnings({ "unqualified-field-access", "AssignmentExpression" })
 class FastConcurrentDirectDeque<E> extends AbstractCollection<E> implements ConcurrentDirectDeque<E>, Serializable {
 	//CHECKSTYLE:OFF
 	/*
@@ -433,7 +433,7 @@ class FastConcurrentDirectDeque<E> extends AbstractCollection<E> implements Conc
 
 			// TODO: better HOP heuristics
 			// always squeeze out interior deleted nodes
-			if (hops < HOPS && (isFirst | isLast)) return;
+			if (hops < HOPS && (isFirst || isLast)) return;
 
 			// Squeeze out deleted nodes between activePred and
 			// activeSucc, including x.
@@ -442,7 +442,7 @@ class FastConcurrentDirectDeque<E> extends AbstractCollection<E> implements Conc
 
 			// Try to gc-unlink, if possible
 			// Recheck expected state of predecessor and successor
-			if ((isFirst | isLast) && (activePred.next == activeSucc) && (activeSucc.prev == activePred) && (isFirst ? activePred.prev == null : activePred.item != null) && (isLast ? activeSucc.next == null : activeSucc.item != null)) {
+			if ((isFirst || isLast) && (activePred.next == activeSucc) && (activeSucc.prev == activePred) && (isFirst ? activePred.prev == null : activePred.item != null) && (isLast ? activeSucc.next == null : activeSucc.item != null)) {
 				updateHead(); // Ensure x is not reachable from head
 				updateTail(); // Ensure x is not reachable from tail
 
@@ -813,7 +813,7 @@ class FastConcurrentDirectDeque<E> extends AbstractCollection<E> implements Conc
 		}
 
 		@SuppressWarnings("unchecked")
-		Node<E> node = (Node<E>) (token);
+		Node<E> node = (Node<E>) token;
 		while (! ITEM.compareAndSet(node, node.item, null)) {}
 		unlink(node);
 	}

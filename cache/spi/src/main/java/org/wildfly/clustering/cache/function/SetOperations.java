@@ -21,8 +21,9 @@ public enum SetOperations implements CollectionOperations<Object, Set<Object>> {
 	/** {@link TreeSet} */
 	TREE(TreeSet::new, TreeSet::new),
 	;
-
+	@SuppressWarnings("Immutable")
 	private final Supplier<Set<Object>> factory;
+	@SuppressWarnings("Immutable")
 	private final UnaryOperator<Set<Object>> copier;
 
 	SetOperations(Supplier<Set<Object>> factory, UnaryOperator<Set<Object>> copier) {

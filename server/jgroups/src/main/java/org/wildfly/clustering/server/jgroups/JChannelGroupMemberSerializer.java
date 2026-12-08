@@ -23,7 +23,7 @@ import org.wildfly.clustering.marshalling.jboss.SerializerExternalizer;
 public enum JChannelGroupMemberSerializer implements Serializer<JChannelGroupMember> {
 	/** Singleton instance */
 	INSTANCE;
-
+	@SuppressWarnings("Immutable")
 	private final Serializer<JChannelGroupMember> serializer = AddressSerializer.INSTANCE.wrap(JChannelGroupMember::getId, JChannelGroupMember::new);
 
 	@Override
