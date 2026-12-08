@@ -6,6 +6,7 @@
 package org.wildfly.clustering.marshalling.protostream;
 
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
@@ -40,6 +41,6 @@ public class Any implements Supplier<Object> {
 
 	@Override
 	public String toString() {
-		return (this.value != null) ? this.value.toString() : null;
+		return Optional.ofNullable(this.value).map(Object::toString).orElse("");
 	}
 }

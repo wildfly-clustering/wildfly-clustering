@@ -29,7 +29,7 @@ public enum DurationMarshaller implements FieldSetMarshaller.Simple<Duration> {
 	/** Singleton instance */
 	INSTANCE;
 
-	private static final int NANOS_PER_MILLI = ChronoUnit.MILLIS.getDuration().getNano();
+	private static final int NANOS_PER_MILLI = (int) ChronoUnit.MILLIS.getDuration().toNanos();
 	private static final Set<ChronoUnit> SUPER_SECOND_UNITS = EnumSet.of(ChronoUnit.SECONDS, ChronoUnit.MINUTES, ChronoUnit.HOURS, ChronoUnit.HALF_DAYS, ChronoUnit.DAYS);
 	private static final Set<ChronoUnit> SUB_MILLSECOND_UNITS = EnumSet.of(ChronoUnit.NANOS, ChronoUnit.MICROS);
 
@@ -53,13 +53,14 @@ public enum DurationMarshaller implements FieldSetMarshaller.Simple<Duration> {
 	public Duration readFrom(ProtoStreamReader reader, int index, WireType type, Duration duration) throws IOException {
 		return switch (index) {
 			case POSITIVE_SECONDS_INDEX -> withSeconds(duration, reader.readUInt64());
-			case NEGATIVE_SECONDS_INDEX -> duration.withSeconds(- reader.readUInt64());
+			case NEGATIVE_SECONDS_INDEX -> withSeconds(duration, - reader.readUInt64());
 			case MILLIS_INDEX -> withMillis(duration, reader.readUInt32());
 			case NANOS_INDEX -> withNanos(duration, reader.readUInt32());
 			default -> reader.skipField(type, duration);
 		};
 	}
 
+	@SuppressWarnings({ "JavaDurationGetSecondsToToSeconds", "JavaDurationWithSeconds" })
 	private static Duration withSeconds(Duration duration, long seconds) {
 		if (duration.isZero()) {
 			// Use standard Duration, if possible
@@ -73,11 +74,13 @@ public enum DurationMarshaller implements FieldSetMarshaller.Simple<Duration> {
 		return duration.withSeconds(seconds);
 	}
 
+	@SuppressWarnings("JavaDurationWithNanos")
 	private static Duration withMillis(Duration duration, int millis) {
 		// Use standard Duration, if possible
 		return (duration.isZero() && (millis == 1)) ? ChronoUnit.MILLIS.getDuration() : duration.withNanos(millis * NANOS_PER_MILLI);
 	}
 
+	@SuppressWarnings({ "JavaDurationWithNanos", "JavaDurationGetSecondsGetNano" })
 	private static Duration withNanos(Duration duration, int nanos) {
 		if (duration.isZero()) {
 			// Use standard Duration, if possible

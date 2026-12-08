@@ -11,7 +11,6 @@ import java.io.OutputStream;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 import java.util.ServiceLoader;
@@ -119,7 +118,7 @@ public interface ImmutableSerializationContext extends org.infinispan.protostrea
 	 * Returns a size context.
 	 * @return a size context.
 	 */
-	ProtoStreamMarshaller.SizeContext createSizeContext();
+	ProtoStreamTagMarshaller.SizeContext createSizeContext();
 
 	/**
 	 * A builder of a serialization context.
@@ -232,7 +231,7 @@ public interface ImmutableSerializationContext extends org.infinispan.protostrea
 		@Override
 		public ImmutableSerializationContext build() {
 			// Verify that there are no message types without a corresponding marshaller
-			Deque<Integer> missingTypeIds = new LinkedList<>();
+			Deque<Integer> missingTypeIds = new ArrayDeque<>(0);
 			for (int typeId = 0; typeId < Integer.MAX_VALUE; ++typeId) {
 				try {
 					String name = this.context.getDescriptorByTypeId(typeId).getFullName();

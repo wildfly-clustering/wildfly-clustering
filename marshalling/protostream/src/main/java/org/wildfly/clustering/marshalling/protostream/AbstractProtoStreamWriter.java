@@ -73,7 +73,7 @@ public abstract class AbstractProtoStreamWriter extends AbstractProtoStreamOpera
 	}
 
 	@Override
-	public <T> FieldSetWriter<T> createFieldSetWriter(Writable<T> writer, int startIndex) {
+	public <T> FieldSetWriter<T> createFieldSetWriter(Writer<T> writer, int startIndex) {
 		ProtoStreamWriter offsetWriter = new OffsetProtoStreamWriter(this, startIndex);
 		return new FieldSetWriter<>() {
 			@Override
@@ -221,6 +221,7 @@ public abstract class AbstractProtoStreamWriter extends AbstractProtoStreamOpera
 	}
 
 	static class DefaultProtoStreamWriterContext implements ProtoStreamWriterContext, Function<Object, Reference> {
+		@SuppressWarnings("IdentityHashMapUsage")
 		private final Map<Object, Reference> references = new IdentityHashMap<>(128);
 		private int reference; // Enumerates object references
 		private final Map<Object, OptionalInt> sizes;

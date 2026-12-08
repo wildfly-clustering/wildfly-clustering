@@ -81,7 +81,7 @@ public enum LocaleMarshaller implements ProtoStreamMarshaller<Locale> {
 		}
 		for (Character key : locale.getExtensionKeys()) {
 			String extension = locale.getExtension(key);
-			writer.writeString(EXTENSION_INDEX, new StringBuilder(extension.length() + 1).append(key.charValue()).append(extension).toString());
+			writer.writeString(EXTENSION_INDEX, key.charValue() + extension);
 		}
 	}
 }

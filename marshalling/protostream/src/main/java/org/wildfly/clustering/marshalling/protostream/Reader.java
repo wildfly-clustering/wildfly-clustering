@@ -12,7 +12,7 @@ import java.io.IOException;
  * @param <T> the read object type
  * @author Paul Ferraro
  */
-public interface Readable<T> {
+public interface Reader<T> {
 
 	/**
 	 * Reads an object from the specified reader.

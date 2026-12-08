@@ -9,7 +9,7 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.wildfly.clustering.function.Function;
@@ -23,8 +23,8 @@ final class Reflect {
 	}
 
 	static <T, R> Function<T, R> getVarHandle(Class<? super T> sourceClass, Class<R> fieldType) {
-		List<Field> assignableFields = new LinkedList<>();
 		Field[] fields = sourceClass.getDeclaredFields();
+		List<Field> assignableFields = new ArrayList<>(fields.length);
 		// Try first with precise type checking
 		for (Field field : fields) {
 			Class<?> type = field.getType();

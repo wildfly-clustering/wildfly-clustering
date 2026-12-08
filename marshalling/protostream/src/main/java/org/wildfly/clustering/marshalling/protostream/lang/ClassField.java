@@ -72,7 +72,7 @@ enum ClassField implements Field<Class<?>> {
 	}),
 	;
 	private static final ClassField[] FIELDS = values();
-
+	@SuppressWarnings("Immutable")
 	private final FieldMarshaller<Class<?>> marshaller;
 
 	ClassField(ScalarMarshaller<Class<?>> marshaller) {
@@ -83,6 +83,7 @@ enum ClassField implements Field<Class<?>> {
 		this.marshaller = marshaller;
 	}
 
+	@SuppressWarnings("EnumOrdinal")
 	@Override
 	public int getIndex() {
 		return this.ordinal() + 1;

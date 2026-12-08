@@ -26,7 +26,7 @@ public class OffsetProtoStreamWriter implements ProtoStreamWriter {
 	}
 
 	@Override
-	public <T> FieldSetWriter<T> createFieldSetWriter(Writable<T> writer, int startIndex) {
+	public <T> FieldSetWriter<T> createFieldSetWriter(Writer<T> writer, int startIndex) {
 		ProtoStreamWriter offsetWriter = new OffsetProtoStreamWriter(this, this.offset + startIndex);
 		return new FieldSetWriter<>() {
 			@Override

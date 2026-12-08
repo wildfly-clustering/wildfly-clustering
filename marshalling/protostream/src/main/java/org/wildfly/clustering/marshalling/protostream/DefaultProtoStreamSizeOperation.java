@@ -43,7 +43,7 @@ public class DefaultProtoStreamSizeOperation extends AbstractProtoStreamOperatio
 	}
 
 	@Override
-	public <T> OptionalInt computeSize(Writable<T> operation, T value) {
+	public <T> OptionalInt computeSize(Writer<T> operation, T value) {
 		SizeComputingProtoStreamWriter writer = new SizeComputingProtoStreamWriter(this.getSerializationContext(), this.context);
 		try {
 			operation.writeTo(writer, value);

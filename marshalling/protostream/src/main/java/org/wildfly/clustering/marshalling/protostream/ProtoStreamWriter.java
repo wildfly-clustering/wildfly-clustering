@@ -24,7 +24,7 @@ public interface ProtoStreamWriter extends ProtoStreamOperation, TagWriter {
 	 * @param startIndex the starting index of this field set
 	 * @return a writer for a set of consecutive fields.
 	 */
-	<T> FieldSetWriter<T> createFieldSetWriter(Writable<T> writer, int startIndex);
+	<T> FieldSetWriter<T> createFieldSetWriter(Writer<T> writer, int startIndex);
 
 	/**
 	 * Writes the specified object of an arbitrary type using the specified index.
