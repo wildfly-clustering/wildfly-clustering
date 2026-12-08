@@ -5,8 +5,8 @@
 
 package org.wildfly.clustering.context;
 
+import java.util.ArrayDeque;
 import java.util.Deque;
-import java.util.LinkedList;
 import java.util.function.Consumer;
 
 import org.wildfly.clustering.function.Runner;
@@ -18,7 +18,7 @@ import org.wildfly.clustering.function.Runner;
  */
 public abstract class AbstractContext<T> implements Context<T>, Consumer<Runnable> {
 
-	private final Deque<Runnable> tasks = new LinkedList<>();
+	private final Deque<Runnable> tasks = new ArrayDeque<>();
 
 	/**
 	 * Constructs a new context.

@@ -38,7 +38,7 @@ public enum CacheStrategy implements CacheFactory {
 				@Override
 				public V computeIfAbsent(K key, BiFunction<K, Runnable, V> factory) {
 					AtomicReference<V> reference = new AtomicReference<>();
-					V value = factory.apply(key, () -> Optional.ofNullable(reference.getPlain()).ifPresent(stopTask::accept));
+					V value = factory.apply(key, () -> Optional.ofNullable(reference.getPlain()).ifPresent(stopTask));
 					if (value != null) {
 						startTask.accept(value);
 						reference.setPlain(value);
