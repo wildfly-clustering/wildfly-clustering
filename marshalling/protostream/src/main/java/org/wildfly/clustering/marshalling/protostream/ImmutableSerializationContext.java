@@ -23,7 +23,6 @@ import org.infinispan.protostream.DescriptorParserException;
 import org.infinispan.protostream.ProtobufTagMarshaller;
 import org.infinispan.protostream.ProtobufUtil;
 import org.wildfly.clustering.function.Function;
-import org.wildfly.clustering.function.Predicate;
 import org.wildfly.clustering.marshalling.MarshallerConfigurationBuilder;
 import org.wildfly.clustering.marshalling.protostream.lang.LangSerializationContextInitializer;
 import org.wildfly.clustering.marshalling.protostream.lang.invoke.LangInvokeSerializationContextInitializer;
@@ -233,9 +232,8 @@ public interface ImmutableSerializationContext extends org.infinispan.protostrea
 		@Override
 		public ImmutableSerializationContext build() {
 			// Verify that there are no message types without a corresponding marshaller
-			this.context.stream().allMatch(Predicate.of(true));
 			Deque<Integer> missingTypeIds = new LinkedList<>();
-			for (int typeId = 0; typeId <= Integer.MAX_VALUE; ++typeId) {
+			for (int typeId = 0; typeId < Integer.MAX_VALUE; ++typeId) {
 				try {
 					String name = this.context.getDescriptorByTypeId(typeId).getFullName();
 					while (!missingTypeIds.isEmpty()) {
