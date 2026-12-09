@@ -7,7 +7,8 @@ package org.wildfly.clustering.junit;
 
 import java.net.InetAddress;
 import java.net.URI;
-import java.net.URISyntaxException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -136,10 +137,10 @@ public interface URIBuilder extends RelativeURIBuilder {
 
 			@Override
 			public URIBuilder addPath(String path, Map<String, String> parameters) {
-				StringBuilder builder = new StringBuilder(path);
+				StringBuilder builder = new StringBuilder(path.endsWith("/") ? path.substring(0, path.length() - 1) : path);
 				if (!parameters.isEmpty()) {
 					for (Map.Entry<String, String> parameter : parameters.entrySet()) {
-						builder.append(";").append(parameter.getKey()).append("=").append(parameter.getValue());
+						builder.append(";").append(URLEncoder.encode(parameter.getKey(), StandardCharsets.UTF_8)).append("=").append(URLEncoder.encode(parameter.getValue(), StandardCharsets.UTF_8));
 					}
 				}
 				paths.add(builder.toString());
@@ -164,29 +165,36 @@ public interface URIBuilder extends RelativeURIBuilder {
 				String userInfo = userInfoRef.getPlain();
 				String host = hostRef.getPlain();
 				int port = portRef.getPlain().orElseGet(() -> defaultPort.applyAsInt(scheme));
+				String fragment = fragmentRef.getPlain();
 				StringBuilder builder = new StringBuilder();
+				if (scheme != null) {
+					builder.append(scheme).append(':');
+				}
+				builder.append("//");
+				if (userInfo != null) {
+					builder.append(URLEncoder.encode(userInfo, StandardCharsets.UTF_8)).append('@');
+				}
+				builder.append(host).append(':').append(port);
 				for (String path : paths) {
 					if (!path.startsWith("/")) {
-						builder.append("/");
+						builder.append('/');
 					}
 					builder.append(path);
 				}
-				String path = !builder.isEmpty() ? builder.toString() : null;
-				List<String> queryParameters = !parameters.isEmpty() ? new ArrayList<>(parameters.size()) : List.of();
 				if (!parameters.isEmpty()) {
+					builder.append('?');
 					for (Map.Entry<String, List<String>> entry : parameters.entrySet()) {
+						String key = URLEncoder.encode(entry.getKey(), StandardCharsets.UTF_8);
 						for (String value : entry.getValue()) {
-							queryParameters.add(entry.getKey() + "=" + Optional.ofNullable(value).orElse(""));
+							builder.append(key).append('=').append(URLEncoder.encode(Optional.ofNullable(value).orElse(""), StandardCharsets.UTF_8)).append('&');
 						}
 					}
+					builder.deleteCharAt(builder.length() - 1);
 				}
-				String query = !parameters.isEmpty() ? String.join("&", queryParameters) : null;
-				String fragment = fragmentRef.getPlain();
-				try {
-					return new URI(scheme, userInfo, host, port, path, query, fragment);
-				} catch (URISyntaxException e) {
-					throw new IllegalStateException(e);
+				if (fragment != null) {
+					builder.append('#').append(URLEncoder.encode(fragment, StandardCharsets.UTF_8));
 				}
+				return URI.create(builder.toString());
 			}
 		};
 	}
