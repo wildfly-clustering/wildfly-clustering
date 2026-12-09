@@ -11,7 +11,7 @@ import org.wildfly.clustering.function.UnaryOperator;
 import org.wildfly.clustering.server.GroupMember;
 
 /**
- * Session affinity to a multiple members.
+ * Session affinity to a single member.
  * @param <M> the group member type
  * @author Paul Ferraro
  */
