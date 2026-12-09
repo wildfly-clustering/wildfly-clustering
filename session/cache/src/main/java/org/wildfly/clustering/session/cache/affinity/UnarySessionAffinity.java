@@ -17,8 +17,7 @@ import org.wildfly.clustering.server.GroupMember;
  */
 public class UnarySessionAffinity<M extends GroupMember> implements UnaryOperator<String> {
 
-	private final Function<String, M> affinity;
-	private final Function<M, String> mapper;
+	private final Function<String, String> mappedAffinity;
 
 	/**
 	 * Creates a session affinity to a single member.
@@ -26,12 +25,11 @@ public class UnarySessionAffinity<M extends GroupMember> implements UnaryOperato
 	 * @param mapper an affinity mapper
 	 */
 	public UnarySessionAffinity(Function<String, M> affinity, Function<M, String> mapper) {
-		this.affinity = affinity;
-		this.mapper = mapper;
+		this.mappedAffinity = affinity.andThen(mapper);
 	}
 
 	@Override
 	public String apply(String id) {
-		return this.affinity.andThen(this.mapper).apply(id);
+		return this.mappedAffinity.apply(id);
 	}
 }
