@@ -6,7 +6,12 @@
 package org.wildfly.clustering.junit;
 
 import java.net.URI;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.Optional;
+import java.util.function.Predicate;
+import java.util.regex.Pattern;
 
 /**
  * Builds a URI relative to some other URI.
@@ -64,7 +69,17 @@ public interface RelativeURIBuilder {
 	 * @param base the base URI
 	 * @return a URI builder based on the specified URI.
 	 */
+	@SuppressWarnings("StringSplitter")
 	static RelativeURIBuilder relative(URI base) {
-		return URIBuilder.of().setScheme(base.getScheme()).setUserInfo(base.getUserInfo()).setHost(base.getHost()).setPort(base.getPort()).addPath(base.getPath());
+		RelativeURIBuilder builder = URIBuilder.of().setScheme(base.getScheme()).setUserInfo(base.getUserInfo()).setHost(base.getHost()).setPort(base.getPort()).setFragment(base.getFragment());
+		if (base.getQuery() != null) {
+			for (String pair : base.getRawQuery().split(Pattern.quote("&").toString())) {
+				int index = pair.indexOf('=');
+				String key = URLDecoder.decode((index >= 0) ? pair.substring(0, index) : pair, StandardCharsets.UTF_8);
+				String value = (index >= 0) ? URLDecoder.decode(pair.substring(index + 1), StandardCharsets.UTF_8) : null;
+				builder.addParameter(key, value);
+			}
+		}
+		return Optional.of(base.getPath()).filter(Predicate.not(String::isEmpty)).map(builder::addPath).orElse(builder);
 	}
 }
