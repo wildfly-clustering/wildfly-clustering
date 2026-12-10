@@ -19,7 +19,7 @@ This project serves as upstream to the following projects:
 Building this project requires the following software:
 
 * JDK 25 (compiled with JRE 17 compatibility)
-* Maven 3.9+
+* Maven 3.10+
 
 Additionally, the integration tests contained in this project require a Docker-API compatible container runtime.
 
@@ -52,7 +52,7 @@ By default, remote Infinispan integration tests will use the Infinispan server d
 You can override this to use an arbitrary Infinispan server container image and user credentials via system properties.
 e.g.
 
-		$ mvn install -Doci.image=quay.io/infinispan/server:16.1 -Dinfinispan.server.username=foo -Dinfinispan.server.password=bar
+		$ mvn install -Doci.image=quay.io/infinispan/server:16.3 -Dinfinispan.server.username=foo -Dinfinispan.server.password=bar
 
 #### Testing with alternate Java versions
 
