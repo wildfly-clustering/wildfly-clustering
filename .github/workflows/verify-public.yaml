@@ -35,7 +35,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Java
+      - id: setup-java
+        name: Setup Java
         uses: actions/setup-java@v6
         with:
           cache: maven
@@ -44,14 +45,18 @@ jobs:
             ${{ env.JAVA_MIN }}
             ${{ env.JAVA_DEFAULT }}
             ${{ env.JAVA_MAX }}
+            latest
 
       - name: Maven validate
         if: contains(github.event.pull_request.labels.*.name, env.VALIDATE_ONLY_LABEL)
-        run: mvn --batch-mode --no-transfer-progress validate
+        run: |
+          echo "Setup-Java = ${{ toJSON(steps.setup-java.outputs) }}"
+          mvn --batch-mode --no-transfer-progress validate
 
       - name: Maven verify
         if: ${{ !contains(github.event.pull_request.labels.*.name, env.VALIDATE_ONLY_LABEL) }}
         run: |
+          echo "Setup-Java = ${{ toJSON(steps.setup-java.outputs) }}"
           mvn --batch-mode --no-transfer-progress verify
           mvn --batch-mode --no-transfer-progress verify -Dtoolchain.jdk.test.version=${{ env.JAVA_MIN }}
           mvn --batch-mode --no-transfer-progress verify -Dtoolchain.jdk.test.version=${{ env.JAVA_MAX }}
