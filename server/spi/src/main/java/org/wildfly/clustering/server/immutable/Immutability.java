@@ -7,6 +7,7 @@ package org.wildfly.clustering.server.immutable;
 
 import java.util.Collection;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -47,27 +48,29 @@ public interface Immutability extends Predicate<Object> {
 	}
 
 	/**
-	 * Returns a composite immutability predicate based on the default set of predicates.
-	 * @return a composite immutability predicate based on the default set of predicates.
+	 * Returns an immutability predicate using the default set of predicates.
+	 * @return an immutability predicate using the default set of predicates.
 	 */
 	static Immutability getDefault() {
-		return composite(EnumSet.allOf(DefaultImmutability.class));
+		return compose(List.of());
 	}
 
 	/**
-	 * Returns a composite immutability predicate using the specified predicates.
-	 * @param immutabilities a collection of immutability predicates
-	 * @return a composite immutability predicate using the specified predicates.
+	 * Returns a immutability predicate composed of the default set followed by the the specified predicates.
+	 * @param immutabilities zero or more immutability predicates
+	 * @return a immutability predicate composed of the default set followed by the the specified predicates.
 	 */
-	static Immutability composite(Collection<? extends Immutability> immutabilities) {
+	static Immutability compose(Iterable<? extends Immutability> immutabilities) {
 		return new Immutability() {
 			private final Immutability unmodifiable = new UnmodifiableImmutability(this);
 
 			@Override
 			public boolean test(Object object) {
-				for (Immutability immutability : immutabilities) {
-					if (immutability.test(object)) {
-						return true;
+				for (Iterable<? extends Immutability> immutabilitySet : List.of(EnumSet.allOf(DefaultImmutability.class), immutabilities)) {
+					for (Immutability immutability : immutabilitySet) {
+						if (immutability.test(object)) {
+							return true;
+						}
 					}
 				}
 				return this.unmodifiable.test(object);
