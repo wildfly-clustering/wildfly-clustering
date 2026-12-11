@@ -60,7 +60,6 @@ class UnmodifiableImmutability implements Immutability {
 
 	@Override
 	public boolean test(Object object) {
-		if (object == null) return true;
 		Class<?> objectClass = object.getClass();
 		if (this.unmodifiableCollectionClasses.contains(objectClass)) {
 			// An unmodifiable collection is immutable if its members are immutable.

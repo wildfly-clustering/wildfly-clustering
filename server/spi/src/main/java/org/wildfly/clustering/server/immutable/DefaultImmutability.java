@@ -52,7 +52,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 /**
- * Default set of immutability tests.
+ * Default set of immutability tests, ordered by increasing computational cost.
  * @author Paul Ferraro
  */
 enum DefaultImmutability implements Immutability {

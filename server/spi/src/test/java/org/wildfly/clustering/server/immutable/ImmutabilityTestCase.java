@@ -6,6 +6,7 @@
 package org.wildfly.clustering.server.immutable;
 
 import static org.assertj.core.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 import java.io.File;
 import java.math.BigDecimal;
@@ -40,7 +41,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Currency;
 import java.util.Date;
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -64,14 +64,19 @@ public class ImmutabilityTestCase {
 
 	@Test
 	public void test() throws Exception {
-		this.test(Immutability.composite(EnumSet.allOf(DefaultImmutability.class)));
-	}
+		Immutability mock = mock(Immutability.class);
 
-	protected void test(Immutability immutability) throws Exception {
+		doReturn(true, false).when(mock).test(any());
+
+		Immutability immutability = Immutability.compose(List.of(mock));
+
+		assertThat(immutability.test(new Object())).isTrue();
 		assertThat(immutability.test(new Object())).isFalse();
+
 		assertThat(immutability.test(new Date())).isFalse();
 		assertThat(immutability.test(new AtomicInteger())).isFalse();
 		assertThat(immutability.test(new AtomicLong())).isFalse();
+
 		assertThat(immutability.test(null)).isTrue();
 		assertThat(immutability.test(Collections.emptyEnumeration())).isTrue();
 		assertThat(immutability.test(Collections.emptyIterator())).isTrue();
