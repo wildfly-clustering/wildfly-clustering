@@ -65,6 +65,8 @@ public interface Immutability extends Predicate<Object> {
 
 			@Override
 			public boolean test(Object object) {
+				// Null is inherently immutable, so skip predicates that may not expect it
+				if (object == null) return true;
 				for (Immutability immutability : immutabilities) {
 					if (immutability.test(object)) {
 						return true;

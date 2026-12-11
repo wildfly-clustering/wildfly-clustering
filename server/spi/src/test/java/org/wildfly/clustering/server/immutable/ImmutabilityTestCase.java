@@ -67,6 +67,18 @@ public class ImmutabilityTestCase {
 		this.test(Immutability.composite(EnumSet.allOf(DefaultImmutability.class)));
 	}
 
+	@Test
+	public void compositeNull() {
+		// Custom predicate that does not expect null
+		Immutability immutability = Immutability.composite(List.of(object -> object.getClass() == String.class));
+
+		assertThat(immutability.test(null)).isTrue();
+		assertThat(immutability.test("foo")).isTrue();
+		assertThat(immutability.test(new Object())).isFalse();
+		assertThat(immutability.test(Collections.unmodifiableList(Arrays.asList("foo", null)))).isTrue();
+		assertThat(immutability.test(Collections.unmodifiableMap(Collections.singletonMap("foo", null)))).isTrue();
+	}
+
 	protected void test(Immutability immutability) throws Exception {
 		assertThat(immutability.test(new Object())).isFalse();
 		assertThat(immutability.test(new Date())).isFalse();
