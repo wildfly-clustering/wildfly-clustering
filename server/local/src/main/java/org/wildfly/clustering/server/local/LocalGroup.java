@@ -14,6 +14,8 @@ import org.wildfly.clustering.server.group.Group;
  * @author Paul Ferraro
  */
 public interface LocalGroup extends Group<String, LocalGroupMember> {
+	/** Default name of a local group. */
+	String NAME = "local";
 
 	@Override
 	LocalGroupMemberFactory getGroupMemberFactory();
@@ -26,6 +28,15 @@ public interface LocalGroup extends Group<String, LocalGroupMember> {
 	@Override
 	default Registration register(GroupMembershipListener<LocalGroupMember> object) {
 		return Registration.EMPTY;
+	}
+
+	/**
+	 * Creates a local group with the default group name and specified member names.
+	 * @param memberName a member name
+	 * @return a local group with the default group name and specified member names.
+	 */
+	static LocalGroup of(String memberName) {
+		return of(NAME, memberName);
 	}
 
 	/**

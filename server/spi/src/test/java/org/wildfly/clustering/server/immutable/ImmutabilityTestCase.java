@@ -190,7 +190,7 @@ public class ImmutabilityTestCase {
 		assertThat(immutability.test(Map.ofEntries())).isTrue();
 		assertThat(immutability.test(Map.ofEntries(Map.entry(1, "1")))).isTrue();
 		assertThat(immutability.test(Map.ofEntries(Map.entry(1, "1"), Map.entry(2, "2")))).isTrue();
-		assertThat(immutability.test(new AbstractMap.SimpleImmutableEntry<>(Boolean.TRUE, Boolean.TRUE))).isTrue();
+		assertThat(immutability.test(new AbstractMap.SimpleImmutableEntry<>(Boolean.TRUE, null))).isTrue();
 
 		Object mutableObject = new AtomicInteger();
 		assertThat(immutability.test(Collections.singletonList(mutableObject))).isFalse();

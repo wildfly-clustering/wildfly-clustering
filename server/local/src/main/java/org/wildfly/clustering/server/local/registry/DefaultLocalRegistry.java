@@ -45,6 +45,7 @@ public class DefaultLocalRegistry<K, V> implements LocalRegistry<K, V> {
 
 	@Override
 	public Registration register(RegistryListener<K, V> object) {
+		// A local registry will never emit events
 		return Registration.EMPTY;
 	}
 
