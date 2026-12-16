@@ -6,7 +6,8 @@ on:
     types:
       - closed
       - labeled
-
+    branches:
+      - main
 jobs:
   backport:
     name: Backport
@@ -17,7 +18,6 @@ jobs:
       # Matrix of target branches to which we will attempt to backport
       matrix:
         target:
-          - 12.x
           - 10.x
     if: (github.event.pull_request.state == 'closed') && contains(github.event.pull_request.labels.*.name, vars.BACKPORT_LABEL) == true
     runs-on: ubuntu-latest
