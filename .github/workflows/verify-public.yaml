@@ -16,6 +16,8 @@ env:
 jobs:
   verify:
     name: Verify
+    # Exclude actors that will use private variant
+    if: (github.actor != 'wildfly-clustering[bot]')
     runs-on: ubuntu-latest
     concurrency:
       group: ${{ github.event.pull_request.number }}
