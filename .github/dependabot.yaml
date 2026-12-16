@@ -6,6 +6,14 @@ updates:
       interval: daily
   - package-ecosystem: maven
     directory: '/'
+    groups:
+      surefire:
+        patterns:
+          - "org.apache.maven.plugins:maven-failsafe-plugin"
+          - "org.apache.maven.plugins:maven-surefire-plugin"
+      jboss-marshalling:
+        patterns:
+          - "org.jboss.marshalling:*"
     labels:
       - dependencies
     schedule:
